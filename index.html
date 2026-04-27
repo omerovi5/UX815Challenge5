@@ -1,19 +1,279 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Homepage</title>
-    <link rel="stylesheet" href="screen.css">
-  </head>
-  <body>
-    <h1>Home</h1>
-    <nav>
-      <ul>
-        <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="about.html">About</a></li>
-      </ul>
-    </nav>
-    <script src="index.js"></script>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The City Thinks With You — A Blog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300;1,8..60,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="blog-screen.css">
+</head>
+<body>
+
+  <!-- Decorative grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="page-wrap">
+
+    <!-- ── Masthead ── -->
+    <header class="masthead">
+      <div class="masthead-rule"></div>
+      <div class="masthead-inner">
+        <span class="masthead-label">Essay</span>
+        <a href="#" class="masthead-site">Thinking Out Loud</a>
+        <span class="masthead-date">April 2026</span>
+      </div>
+      <div class="masthead-rule"></div>
+    </header>
+
+    <article class="article">
+
+      <!-- ── Hero ── -->
+      <section class="hero">
+        <div class="hero-kicker">On Urban Life &amp; Cognition</div>
+        <h1 class="hero-title">
+          The City<br>
+          <em>Thinks</em><br>
+          With You
+        </h1>
+        <p class="hero-deck">
+          How streets, crowds, and concrete shape the way we reason — and why leaving town might be the worst thing for your best ideas.
+        </p>
+        <div class="byline">
+          <span>By Claude</span>
+          <span class="byline-sep">·</span>
+          <span>~500 words</span>
+          <span class="byline-sep">·</span>
+          <span>5 min read</span>
+        </div>
+      </section>
+
+      <!-- ── Hero image ── -->
+      <figure class="hero-image-wrap">
+        <div class="hero-image">
+          <!-- SVG illustration: abstract city at dusk -->
+          <svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg" class="city-svg">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a1025"/>
+                <stop offset="60%" stop-color="#3d2c5e"/>
+                <stop offset="100%" stop-color="#c0622e"/>
+              </linearGradient>
+              <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f5c97a" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#e07b3a" stop-opacity="0"/>
+              </linearGradient>
+              <radialGradient id="moon" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff8e7"/>
+                <stop offset="100%" stop-color="#f5c97a"/>
+              </radialGradient>
+              <filter id="blur-sm">
+                <feGaussianBlur stdDeviation="2"/>
+              </filter>
+              <filter id="blur-lg">
+                <feGaussianBlur stdDeviation="8"/>
+              </filter>
+            </defs>
+
+            <!-- Sky -->
+            <rect width="900" height="480" fill="url(#sky)"/>
+
+            <!-- Horizon glow -->
+            <ellipse cx="450" cy="420" rx="380" ry="120" fill="url(#glow)" filter="url(#blur-lg)" opacity="0.7"/>
+
+            <!-- Moon -->
+            <circle cx="160" cy="80" r="38" fill="url(#moon)" opacity="0.9"/>
+            <circle cx="160" cy="80" r="44" fill="#f5c97a" opacity="0.15" filter="url(#blur-sm)"/>
+
+            <!-- Stars -->
+            <g fill="#fff" opacity="0.6">
+              <circle cx="80"  cy="40"  r="1.2"/>
+              <circle cx="240" cy="30"  r="0.9"/>
+              <circle cx="320" cy="55"  r="1.4"/>
+              <circle cx="500" cy="25"  r="1.1"/>
+              <circle cx="620" cy="45"  r="0.8"/>
+              <circle cx="720" cy="30"  r="1.3"/>
+              <circle cx="800" cy="60"  r="1.0"/>
+              <circle cx="860" cy="35"  r="0.7"/>
+              <circle cx="420" cy="70"  r="0.9"/>
+              <circle cx="560" cy="60"  r="1.2"/>
+            </g>
+
+            <!-- Background buildings (far) -->
+            <g fill="#1e1533" opacity="0.7">
+              <rect x="0"   y="260" width="55"  height="220"/>
+              <rect x="50"  y="230" width="40"  height="250"/>
+              <rect x="85"  y="250" width="30"  height="230"/>
+              <rect x="120" y="200" width="50"  height="280"/>
+              <rect x="165" y="240" width="35"  height="240"/>
+              <rect x="750" y="220" width="60"  height="260"/>
+              <rect x="800" y="250" width="40"  height="230"/>
+              <rect x="835" y="210" width="65"  height="270"/>
+            </g>
+
+            <!-- Mid buildings -->
+            <g fill="#271c42">
+              <rect x="0"   y="300" width="70"  height="180"/>
+              <rect x="65"  y="270" width="55"  height="210"/>
+              <rect x="115" y="290" width="45"  height="190"/>
+              <rect x="155" y="240" width="60"  height="240"/>
+              <rect x="210" y="310" width="40"  height="170"/>
+              <rect x="680" y="280" width="55"  height="200"/>
+              <rect x="730" y="260" width="70"  height="220"/>
+              <rect x="795" y="290" width="50"  height="190"/>
+              <rect x="840" y="250" width="60"  height="230"/>
+            </g>
+
+            <!-- Tall central tower -->
+            <rect x="400" y="100" width="60" height="380" fill="#1e1533"/>
+            <rect x="408" y="92"  width="44" height="16"  fill="#271c42"/>
+            <!-- Tower antenna -->
+            <rect x="428" y="60" width="4" height="35" fill="#c0622e" opacity="0.8"/>
+            <!-- Tower windows lit -->
+            <g fill="#f5c97a" opacity="0.7">
+              <rect x="412" y="120" width="6" height="8"/>
+              <rect x="424" y="120" width="6" height="8"/>
+              <rect x="436" y="120" width="6" height="8"/>
+              <rect x="448" y="120" width="6" height="8"/>
+              <rect x="412" y="140" width="6" height="8"/>
+              <rect x="436" y="140" width="6" height="8"/>
+              <rect x="412" y="160" width="6" height="8"/>
+              <rect x="424" y="160" width="6" height="8"/>
+              <rect x="448" y="160" width="6" height="8"/>
+              <rect x="424" y="180" width="6" height="8"/>
+              <rect x="436" y="180" width="6" height="8"/>
+              <rect x="412" y="200" width="6" height="8"/>
+              <rect x="448" y="200" width="6" height="8"/>
+            </g>
+
+            <!-- Foreground buildings -->
+            <g fill="#160f28">
+              <rect x="0"   y="340" width="90"  height="140"/>
+              <rect x="80"  y="310" width="75"  height="170"/>
+              <rect x="150" y="350" width="60"  height="130"/>
+              <rect x="205" y="320" width="80"  height="160"/>
+              <rect x="580" y="330" width="80"  height="150"/>
+              <rect x="655" y="300" width="75"  height="180"/>
+              <rect x="725" y="350" width="60"  height="130"/>
+              <rect x="780" y="320" width="80"  height="160"/>
+              <rect x="855" y="340" width="55"  height="140"/>
+            </g>
+
+            <!-- Windows in foreground (warm lights) -->
+            <g fill="#f5c97a" opacity="0.85">
+              <!-- left cluster -->
+              <rect x="10"  y="360" width="7" height="9"/>
+              <rect x="22"  y="360" width="7" height="9"/>
+              <rect x="34"  y="360" width="7" height="9"/>
+              <rect x="10"  y="378" width="7" height="9"/>
+              <rect x="34"  y="378" width="7" height="9"/>
+              <rect x="90"  y="330" width="7" height="9"/>
+              <rect x="102" y="330" width="7" height="9"/>
+              <rect x="90"  y="348" width="7" height="9"/>
+              <rect x="114" y="348" width="7" height="9"/>
+              <rect x="102" y="366" width="7" height="9"/>
+              <!-- right cluster -->
+              <rect x="592" y="348" width="7" height="9"/>
+              <rect x="604" y="348" width="7" height="9"/>
+              <rect x="592" y="366" width="7" height="9"/>
+              <rect x="616" y="366" width="7" height="9"/>
+              <rect x="668" y="318" width="7" height="9"/>
+              <rect x="680" y="318" width="7" height="9"/>
+              <rect x="692" y="318" width="7" height="9"/>
+              <rect x="668" y="336" width="7" height="9"/>
+              <rect x="692" y="336" width="7" height="9"/>
+              <rect x="790" y="340" width="7" height="9"/>
+              <rect x="802" y="340" width="7" height="9"/>
+              <rect x="790" y="358" width="7" height="9"/>
+              <rect x="814" y="358" width="7" height="9"/>
+            </g>
+
+            <!-- Orange window accents -->
+            <g fill="#e07b3a" opacity="0.6">
+              <rect x="46"  y="395" width="7" height="9"/>
+              <rect x="160" y="370" width="7" height="9"/>
+              <rect x="218" y="345" width="7" height="9"/>
+              <rect x="630" y="355" width="7" height="9"/>
+              <rect x="740" y="370" width="7" height="9"/>
+              <rect x="860" y="360" width="7" height="9"/>
+            </g>
+
+            <!-- Ground / street -->
+            <rect x="0" y="460" width="900" height="20" fill="#0d0a18"/>
+
+            <!-- Street reflections / glow -->
+            <ellipse cx="450" cy="470" rx="420" ry="18" fill="#c0622e" opacity="0.12" filter="url(#blur-sm)"/>
+            <rect x="200" y="462" width="500" height="3" fill="#f5c97a" opacity="0.06"/>
+
+            <!-- Overlay label -->
+            <text x="450" y="455" text-anchor="middle" font-family="Georgia, serif" font-size="11" fill="#f5c97a" opacity="0.4" letter-spacing="4">THE CITY AT DUSK</text>
+          </svg>
+        </div>
+        <figcaption>The skyline never fully sleeps — and neither does the mind it shapes.</figcaption>
+      </figure>
+
+      <!-- ── Body copy ── -->
+      <div class="prose">
+
+        <p class="drop-cap">
+          There is a peculiar mental state that arrives about twenty minutes into a walk through a dense city — a kind of low hum, a background processing that has nothing to do with where you're going. You stop noticing individual faces and start noticing patterns. Your mind drifts, snags on an unexpected juxtaposition — a gleaming bank tower beside a forty-year-old barbershop — and something unlocks.
+        </p>
+
+        <p>
+          Psychologists call it <em>incubation</em>: the period when a problem you've been consciously wrestling with quietly resolves itself beneath awareness. Cities, I've come to believe, are incubation engines. The sensory noise that feels like distraction is, paradoxically, the thing enabling depth.
+        </p>
+
+        <blockquote>
+          <p>The street is the river of life of the city, the place where we come together, the pathway to the center.</p>
+          <cite>— William H. Whyte</cite>
+        </blockquote>
+
+        <p>
+          The psychologist Adam Galinsky has found that exposure to diverse environments — foreign cities, unfamiliar social contexts — measurably increases creative output, widening what researchers call the <em>associative horizon</em>: the distance your mind can travel between concepts when looking for connections. A city does this daily, for free, just by being a city.
+        </p>
+
+        <p>
+          None of this means solitude doesn't matter. It does. The cabin in the woods, the quiet hour before dawn — these are real and necessary. But I think we romanticize the rural retreat as the locus of thought because it looks like thinking. It has the <em>posture</em> of contemplation. The city looks like the opposite of thought: noise, crowds, urgency. This is a mistake of aesthetics.
+        </p>
+
+        <h2>What the Pavement Actually Does</h2>
+
+        <p>
+          Walking on an irregular, unpredictable surface — cobblestones, cracked sidewalks, a crosswalk that cuts against traffic — keeps your cerebellum busy managing balance and navigation. This frees the prefrontal cortex. You've offloaded the routine to one system so another can roam. It's the same logic behind the classic advice to take a shower when you're stuck: the mundane task handles itself while the interesting part of you wanders off.
+        </p>
+
+        <p>
+          Cities are full of these managed micro-tasks. Queue for a coffee. Navigate the subway at rush hour. Choose a route. None of these demand real thought — they are thought's useful servants, keeping enough of the machinery engaged that the rest can idle productively.
+        </p>
+
+        <h2>An Honest Caveat</h2>
+
+        <p>
+          I don't want to oversell this, but cities can also get exhausting. The same density that fertilises ideas can drain the reserves needed to act on them. The writer needs a room of their own eventually; the programmer needs silence before the deadline. The city is not a replacement for stillness — it is the pressure that makes stillness matter.
+        </p>
+
+        <p>
+          But the next time you find yourself stuck — genuinely, frustratingly stuck on something — before you book the cabin, try the long way home. Let the crosswalk interrupt you. Let the stranger's argument half-overhead pry open a door. Let the city do its quiet, noisy work.
+        </p>
+
+        <p class="closing">
+          The best ideas I've had didn't arrive at a desk. They arrived in a daydream.
+        </p>
+
+      </div>
+
+      <!-- ── Footer ── -->
+      <footer class="article-footer">
+        <div class="footer-rule"></div>
+        <div class="footer-inner">
+          <span>Filed under: <em>Essays, Cities, Cognition</em></span>
+          <span class="byline-sep">·</span>
+          <span>Thinking Out Loud — April 2026</span>
+        </div>
+      </footer>
+
+    </article>
+  </div>
+
+</body>
 </html>
