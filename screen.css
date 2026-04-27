@@ -1,4 +1,273 @@
-/* Add screen styles below */
-a.active {
-    font-weight: bold;
+/* ── Variables ── */
+:root {
+  --ink:       #1a1410;
+  --ink-soft:  #4a3f35;
+  --ink-muted: #8a7a6e;
+  --paper:     #faf7f2;
+  --paper-2:   #f0ebe1;
+  --accent:    #c0622e;
+  --accent-2:  #3d2c5e;
+  --gold:      #c8943a;
+  --rule:      #d8cfc4;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Base ── */
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.75;
+  font-weight: 300;
+}
+
+/* ── Grain overlay ── */
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* ── Page wrapper ── */
+.page-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── Masthead ── */
+.masthead {
+  padding: 32px 0 0;
+  animation: fade-up 0.6s ease both;
+}
+
+.masthead-rule {
+  height: 2px;
+  background: linear-gradient(to right, var(--accent), var(--accent-2), var(--accent));
+  border-radius: 1px;
+}
+
+.masthead-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.masthead-site {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+}
+
+.masthead-site:hover { color: var(--accent); }
+
+/* ── Hero ── */
+.hero {
+  padding: 56px 0 32px;
+  animation: fade-up 0.7s 0.1s ease both;
+}
+
+.hero-kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(52px, 9vw, 88px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -2px;
+  color: var(--ink);
+  margin-bottom: 28px;
+}
+
+.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.hero-deck {
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  font-weight: 300;
+  max-width: 560px;
+  margin-bottom: 24px;
+  font-style: italic;
+}
+
+.byline {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.byline-sep { color: var(--rule); }
+
+/* ── Hero image ── */
+.hero-image-wrap {
+  margin: 0 -24px 52px;
+  animation: fade-up 0.8s 0.2s ease both;
+}
+
+.hero-image {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.city-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+figcaption {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 12px 24px 0;
+}
+
+/* ── Prose ── */
+.prose {
+  animation: fade-up 0.9s 0.3s ease both;
+}
+
+.prose p {
+  margin-bottom: 1.6em;
+}
+
+/* Drop cap on first paragraph */
+.drop-cap::first-letter {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 5em;
+  font-weight: 900;
+  float: left;
+  line-height: 0.78;
+  margin: 8px 12px 0 0;
+  color: var(--accent);
+}
+
+/* Blockquote */
+blockquote {
+  margin: 2.4em 0;
+  padding: 0 0 0 28px;
+  border-left: 3px solid var(--accent);
+  position: relative;
+}
+
+blockquote p {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 22px;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-bottom: 0.5em;
+}
+
+blockquote cite {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+}
+
+/* Subheadings */
+.prose h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+  margin: 2.6em 0 0.8em;
+  padding-top: 2em;
+  border-top: 1px solid var(--rule);
+  line-height: 1.25;
+}
+
+/* em in body */
+.prose em { font-style: italic; color: var(--ink-soft); }
+
+/* Closing paragraph */
+.closing {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+  margin-top: 2.8em !important;
+}
+
+/* ── Article footer ── */
+.article-footer {
+  margin-top: 60px;
+  animation: fade-up 1s 0.4s ease both;
+}
+
+.footer-rule {
+  height: 1px;
+  background: var(--rule);
+  margin-bottom: 16px;
+}
+
+.footer-inner {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.footer-inner em { font-style: italic; color: var(--ink-soft); }
+
+/* ── Animations ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+
+  .hero-title { letter-spacing: -1px; }
+
+  .hero-image-wrap { margin: 0 -24px 36px; }
+
+  blockquote p { font-size: 18px; }
+
+  .drop-cap::first-letter { font-size: 4em; }
 }
